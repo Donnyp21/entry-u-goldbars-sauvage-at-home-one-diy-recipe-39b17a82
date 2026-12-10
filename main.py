@@ -27,10 +27,13 @@ ENTRY = (
 
 
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    os.makedirs(out_dir, exist_ok=True)
+    out_path = os.path.join(out_dir, "entry.txt")
+    with open(out_path, "w", encoding="utf-8") as f:
         f.write(ENTRY)
-    print(f"wrote /output/entry.txt ({len(ENTRY)} chars)")
+    os.chmod(out_path, 0o644)
+    print(f"wrote {out_path} ({len(ENTRY)} chars)")
 
 
 if __name__ == "__main__":
